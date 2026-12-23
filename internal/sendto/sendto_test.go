@@ -3,6 +3,7 @@ package sendto
 import (
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -156,8 +157,21 @@ func TestReadLnkTargetPathChinesePath(t *testing.T) {
 	if err != nil {
 		t.Fatalf("readLnkTargetPath failed: %v", err)
 	}
-	if filepath.Clean(got) != filepath.Clean(targetExe) {
-		t.Fatalf("readLnkTargetPath = %q; want %q", got, targetExe)
+	// The lnk resolves short 8.3 names (e.g. RUNNER~1) to long paths while
+	// t.TempDir may return the short form, so compare the files themselves.
+	gotInfo, err := os.Stat(got)
+	if err != nil {
+		t.Fatalf("stat lnk target %q: %v", got, err)
+	}
+	wantInfo, err := os.Stat(targetExe)
+	if err != nil {
+		t.Fatalf("stat want target %q: %v", targetExe, err)
+	}
+	if !os.SameFile(gotInfo, wantInfo) {
+		t.Fatalf("readLnkTargetPath = %q; want same file as %q", got, targetExe)
+	}
+	if !strings.Contains(got, "中文目录") {
+		t.Fatalf("readLnkTargetPath = %q; want path containing 中文目录", got)
 	}
 	if !isLnkTargetValid(lnkFile) {
 		t.Fatalf("expected isLnkTargetValid(lnkFile) to be true for existing Chinese target")
