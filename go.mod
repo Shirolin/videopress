@@ -4,7 +4,7 @@ go 1.27.3
 
 require (
 	github.com/ELY-Open-Source/MujicaUI v0.0.0-20261110124549-877e99239894
-	github.com/egoist/mygo v0.10.0
+	github.com/egoist/mygo v0.11.1
 	github.com/gen2brain/beeep v0.11.2
 	github.com/go-ole/go-ole v1.3.0
 	golang.org/x/sys v0.48.0
