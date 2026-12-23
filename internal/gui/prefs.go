@@ -6,6 +6,7 @@ import (
 	"path/filepath"
 
 	"videopress/internal/engine"
+	"videopress/internal/gif"
 )
 
 // prefs is the persisted user configuration, written to settings.json.
@@ -40,8 +41,9 @@ type prefs struct {
 	EnableDebugLog bool `json:"enableDebugLog"`
 
 	// 动图导出：档位与自定义参数
-	GifTier     string `json:"gifTier"`
-	GifStart    int    `json:"gifStart"`
+	GifTier     string          `json:"gifTier"`
+	GifFormats  map[string]bool `json:"gifFormats"`
+	GifStart    int             `json:"gifStart"`
 	GifDuration int    `json:"gifDuration"`
 	GifWidth    int    `json:"gifWidth"`
 	GifFPS      int    `json:"gifFps"`
@@ -64,6 +66,7 @@ func defaultPrefs() prefs {
 		Theme: "system",
 
 		GifTier:     "balanced",
+		GifFormats:  defaultGifFormats(),
 		GifDuration: 5,
 		GifWidth:    360,
 		GifFPS:      15,
@@ -92,6 +95,9 @@ func loadPrefs() prefs {
 	if err != nil {
 		return p
 	}
+	// Clear the default map so unmarshal keeps only what was saved; absent
+	// entries then stay false instead of merging with the defaults.
+	p.GifFormats = nil
 	if err := json.Unmarshal(data, &p); err != nil {
 		return defaultPrefs()
 	}
@@ -114,6 +120,11 @@ func loadPrefs() prefs {
 	return p
 }
 
+// defaultGifFormats selects every supported output format.
+func defaultGifFormats() map[string]bool {
+	return map[string]bool{"gif": true, "apng": true, "webp": true}
+}
+
 // normalizeGif clamps the animated-export preferences into their valid ranges.
 func (p *prefs) normalizeGif() {
 	validTier := false
@@ -126,6 +137,20 @@ func (p *prefs) normalizeGif() {
 	if !validTier {
 		p.GifTier = "balanced"
 	}
+	formats := p.GifFormats
+	if formats == nil {
+		formats = defaultGifFormats()
+	}
+	clean := make(map[string]bool, len(gif.AllFormats()))
+	for _, f := range gif.AllFormats() {
+		if formats[string(f)] {
+			clean[string(f)] = true
+		}
+	}
+	if len(clean) == 0 {
+		clean = defaultGifFormats()
+	}
+	p.GifFormats = clean
 	p.GifStart = min(max(p.GifStart, 0), 600)
 	p.GifDuration = min(max(p.GifDuration, 1), 30)
 	p.GifWidth = min(max(p.GifWidth, 120), 1080)

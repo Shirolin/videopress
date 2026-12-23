@@ -68,7 +68,6 @@ type App struct {
 	downloading     bool
 	downloadPercent float64
 	downloadError   string
-	gifFormats      map[string]bool
 	gifResults      []gif.ExportResult
 	gifError        string
 	// gifDurations caches source durations (ms, 0 = unreadable) keyed by
@@ -106,7 +105,6 @@ func New(execDir, execPath string, initialFiles []string) *App {
 		settingsScroll: &ui.ScrollState{},
 		settingsPage:   "general",
 		locale:         p.Language,
-		gifFormats:     map[string]bool{"gif": true, "apng": true, "webp": true},
 		integration:    map[string]bool{},
 		prefs:          p,
 	}
@@ -416,7 +414,7 @@ func (a *App) startGifExport() {
 	}
 	var formats []gif.Format
 	for _, f := range gif.AllFormats() {
-		if a.gifFormats[string(f)] {
+		if a.prefs.GifFormats[string(f)] {
 			formats = append(formats, f)
 		}
 	}

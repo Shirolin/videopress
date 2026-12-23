@@ -772,10 +772,11 @@ func (a *App) gifPanel(c *ui.Context) {
 					a.sectionLabel(c, "gif.format")
 					ui.Row(c).Gap(u * 3).AlignItems(ui.Center).Children(func() {
 						for _, name := range []string{"gif", "apng", "webp"} {
-							on := a.gifFormats[name]
+							on := a.prefs.GifFormats[name]
 							label := strings.ToUpper(name)
 							if input.Checkbox(c, &on, label, input.CheckboxOptions{Disabled: a.gifBusy || a.isCompressing}).Changed() {
-								a.gifFormats[name] = on
+								a.prefs.GifFormats[name] = on
+								a.savePrefs()
 							}
 						}
 					})
@@ -1096,7 +1097,7 @@ func sepOf(path string) rune {
 func (a *App) gifFormatCount() int {
 	n := 0
 	for _, f := range gif.AllFormats() {
-		if a.gifFormats[string(f)] {
+		if a.prefs.GifFormats[string(f)] {
 			n++
 		}
 	}
@@ -1168,7 +1169,7 @@ func (a *App) gifCustomFields(c *ui.Context) {
 				raw := float64(a.prefs.GifQuality)
 				if input.NumberInput(c, &raw, input.NumberInputOptions{
 					Min: 30, Max: 90, Step: 5,
-					Label: a.t("gif.quality"), Disabled: disabled || !a.gifFormats["webp"],
+					Label: a.t("gif.quality"), Disabled: disabled || !a.prefs.GifFormats["webp"],
 				}).Changed() {
 					a.prefs.GifQuality = int(raw)
 					a.savePrefs()

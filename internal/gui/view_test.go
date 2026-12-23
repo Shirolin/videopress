@@ -1,6 +1,8 @@
 package gui
 
 import (
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 	"time"
@@ -19,7 +21,6 @@ func newTestApp(files ...string) *App {
 		pageScroll:     &ui.ScrollState{},
 		settingsScroll: &ui.ScrollState{},
 		settingsPage:   "general",
-		gifFormats:     map[string]bool{"gif": true, "apng": true, "webp": true},
 		integration:    map[string]bool{},
 		prefs:          defaultPrefs(),
 	}
@@ -314,6 +315,45 @@ func TestPendingAndStats(t *testing.T) {
 	a.addFiles([]string{`D:\clips\e.mp4`})
 	if p := a.batchProgress(); p != 0.75 {
 		t.Fatalf("batchProgress after adding a row = %.2f, want 0.75", p)
+	}
+}
+
+// TestGifFormatsPrefs locks the saved output formats: only the checked ones
+// come back, while a missing or empty selection falls back to all three.
+func TestGifFormatsPrefs(t *testing.T) {
+	home := t.TempDir()
+	t.Setenv("AppData", home)
+	t.Setenv("XDG_CONFIG_HOME", home)
+	t.Setenv("HOME", home)
+	path, err := settingsPath()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	cases := []struct {
+		name    string
+		content string
+		want    map[string]bool
+	}{
+		{"saved", `{"gifFormats":{"gif":true}}`, map[string]bool{"gif": true}},
+		{"legacy", `{"preset":"quality"}`, map[string]bool{"gif": true, "apng": true, "webp": true}},
+		{"empty", `{"gifFormats":{"gif":false,"apng":false,"webp":false}}`, map[string]bool{"gif": true, "apng": true, "webp": true}},
+	}
+	for _, tc := range cases {
+		if err := os.WriteFile(path, []byte(tc.content), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		got := loadPrefs().GifFormats
+		if len(got) != len(tc.want) {
+			t.Fatalf("%s: GifFormats = %v, want %v", tc.name, got, tc.want)
+		}
+		for name, on := range tc.want {
+			if got[name] != on {
+				t.Fatalf("%s: GifFormats = %v, want %v", tc.name, got, tc.want)
+			}
+		}
 	}
 }
 
