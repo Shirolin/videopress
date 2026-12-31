@@ -25,7 +25,7 @@ import (
 )
 
 // Version 应用版本号，可在构建时通过 -ldflags "-X videopress/internal/cli.Version=..." 注入。
-var Version = "0.1.0"
+var Version = "0.1.1"
 
 var EnableConsoleColors = func() {}
 

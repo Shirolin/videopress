@@ -1,7 +1,7 @@
 {
   "name": "Videopress",
   "identifier": "com.shirolin.videopress",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "copyright": "Copyright © 2026 Shirolin. All rights reserved.",
   "icon": "resources/icon.png",
   "out": "dist"
