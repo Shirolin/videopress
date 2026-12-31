@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <!-- Dark charcoal matte tile aligned to MujicaUI #191618 / #242024 -->
+    <linearGradient id="tileBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#282528"/>
+      <stop offset="52%" stop-color="#211E21"/>
+      <stop offset="100%" stop-color="#191618"/>
+    </linearGradient>
+
+    <!-- Rich burgundy cinema film strip -->
+    <linearGradient id="filmGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#78263A"/>
+      <stop offset="50%" stop-color="#6A1F31"/>
+      <stop offset="100%" stop-color="#591827"/>
+    </linearGradient>
+
+    <!-- Warm matte ivory mechanical jaws -->
+    <linearGradient id="jawGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FCF5EA"/>
+      <stop offset="55%" stop-color="#F3E7D6"/>
+      <stop offset="100%" stop-color="#E4D6C1"/>
+    </linearGradient>
+
+    <!-- Bright ivory play triangle -->
+    <linearGradient id="playGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF9F0"/>
+      <stop offset="100%" stop-color="#F0E3D1"/>
+    </linearGradient>
+
+    <!-- Antique brass rivet outer ring -->
+    <linearGradient id="brassOuter" x1="0.18" y1="0" x2="0.82" y2="1">
+      <stop offset="0%" stop-color="#DFC492"/>
+      <stop offset="46%" stop-color="#BA9660"/>
+      <stop offset="100%" stop-color="#805F35"/>
+    </linearGradient>
+
+    <!-- Antique brass rivet inner boss -->
+    <linearGradient id="brassInner" x1="0.18" y1="0" x2="0.82" y2="1">
+      <stop offset="0%" stop-color="#D4B17C"/>
+      <stop offset="52%" stop-color="#A8834E"/>
+      <stop offset="100%" stop-color="#74542C"/>
+    </linearGradient>
+
+    <!-- Tactile contact shadows -->
+    <filter id="filmShadow" x="-15%" y="-10%" width="130%" height="125%">
+      <feDropShadow dx="0" dy="11" stdDeviation="10" flood-color="#090709" flood-opacity="0.56"/>
+    </filter>
+    <filter id="jawShadow" x="-15%" y="-15%" width="135%" height="135%">
+      <feDropShadow dx="0" dy="12" stdDeviation="11" flood-color="#090709" flood-opacity="0.58"/>
+    </filter>
+    <filter id="playShadow" x="-25%" y="-25%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#1A060C" flood-opacity="0.52"/>
+    </filter>
+  </defs>
+  <rect x="20" y="20" width="984" height="984" rx="216" fill="url(#tileBg)"/>
+  <rect x="21" y="21" width="982" height="982" rx="215" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.06"/>
+  <!-- Vertical burgundy cinema film strip -->
+  <g filter="url(#filmShadow)">
+    <rect x="330" y="150" width="364" height="724" rx="8" fill="url(#filmGrad)"/>
+    <rect x="331" y="151" width="362" height="722" rx="7" fill="none" stroke="#9F455A" stroke-width="1.5" opacity="0.45"/>
+    <rect x="358" y="182" width="38" height="36" rx="4" fill="#F5EAD9"/>
+    <rect x="628" y="182" width="38" height="36" rx="4" fill="#F5EAD9"/>
+    <rect x="358" y="254" width="38" height="36" rx="4" fill="#F5EAD9"/>
+    <rect x="628" y="254" width="38" height="36" rx="4" fill="#F5EAD9"/>
+    <rect x="358" y="326" width="38" height="36" rx="4" fill="#F5EAD9"/>
+    <rect x="628" y="326" width="38" height="36" rx="4" fill="#F5EAD9"/>
+    <rect x="358" y="662" width="38" height="36" rx="4" fill="#F5EAD9"/>
+    <rect x="628" y="662" width="38" height="36" rx="4" fill="#F5EAD9"/>
+    <rect x="358" y="734" width="38" height="36" rx="4" fill="#F5EAD9"/>
+    <rect x="628" y="734" width="38" height="36" rx="4" fill="#F5EAD9"/>
+    <rect x="358" y="806" width="38" height="36" rx="4" fill="#F5EAD9"/>
+    <rect x="628" y="806" width="38" height="36" rx="4" fill="#F5EAD9"/>
+  </g>
+
+  <!-- Center play triangle -->
+  <g filter="url(#playShadow)">
+    <path d="M 454.00 445.75 Q 454.00 420.00 475.61 434.00 L 577.86 500.25 Q 596.00 512.00 577.86 523.75 L 475.61 590.00 Q 454.00 604.00 454.00 578.25 L 454.00 445.75 Z" fill="url(#playGrad)"/>
+  </g>
+
+  <!-- Left & right mechanical vise jaws clamping inward -->
+  <g filter="url(#jawShadow)">
+    <path d="M 124 304 L 264 304 Q 286 304 286 326 L 286 350 Q 286 382 334 382 L 398 382 Q 340 512 398 642 L 334 642 Q 286 642 286 674 L 286 698 Q 286 720 264 720 L 124 720 Q 102 720 102 698 L 102 326 Q 102 304 124 304 Z" fill="url(#jawGrad)"/>
+    <path d="M 124 304 L 264 304 Q 286 304 286 326 L 286 350 Q 286 382 334 382 L 398 382 Q 340 512 398 642 L 334 642 Q 286 642 286 674 L 286 698 Q 286 720 264 720 L 124 720 Q 102 720 102 698 L 102 326 Q 102 304 124 304 Z" fill="none" stroke="#FFFDF9" stroke-width="2" opacity="0.72"/>
+    <path d="M 900.00 304.00 L 760.00 304.00 Q 738.00 304.00 738.00 326.00 L 738.00 350.00 Q 738.00 382.00 690.00 382.00 L 626.00 382.00 Q 684.00 512.00 626.00 642.00 L 690.00 642.00 Q 738.00 642.00 738.00 674.00 L 738.00 698.00 Q 738.00 720.00 760.00 720.00 L 900.00 720.00 Q 922.00 720.00 922.00 698.00 L 922.00 326.00 Q 922.00 304.00 900.00 304.00 Z" fill="url(#jawGrad)"/>
+    <path d="M 900.00 304.00 L 760.00 304.00 Q 738.00 304.00 738.00 326.00 L 738.00 350.00 Q 738.00 382.00 690.00 382.00 L 626.00 382.00 Q 684.00 512.00 626.00 642.00 L 690.00 642.00 Q 738.00 642.00 738.00 674.00 L 738.00 698.00 Q 738.00 720.00 760.00 720.00 L 900.00 720.00 Q 922.00 720.00 922.00 698.00 L 922.00 326.00 Q 922.00 304.00 900.00 304.00 Z" fill="none" stroke="#FFFDF9" stroke-width="2" opacity="0.72"/>
+  </g>
+
+  <!-- Four concentric antique-brass rivets -->
+  <g>
+    <g transform="translate(172,376)">
+      <circle cx="0" cy="5" r="37" fill="#21140A" opacity="0.34"/>
+      <circle cx="0" cy="0" r="36" fill="#3B2613"/>
+      <circle cx="0" cy="0" r="32.5" fill="url(#brassOuter)"/>
+      <circle cx="0" cy="0" r="32" fill="none" stroke="#EED9AF" stroke-width="1.4" opacity="0.60"/>
+      <circle cx="0" cy="0" r="21.5" fill="#29180B"/>
+      <circle cx="0" cy="0" r="16.5" fill="url(#brassInner)"/>
+      <circle cx="-3.5" cy="-3.5" r="5.5" fill="#F3E2BE" opacity="0.40"/>
+    </g>
+    <g transform="translate(172,648)">
+      <circle cx="0" cy="5" r="37" fill="#21140A" opacity="0.34"/>
+      <circle cx="0" cy="0" r="36" fill="#3B2613"/>
+      <circle cx="0" cy="0" r="32.5" fill="url(#brassOuter)"/>
+      <circle cx="0" cy="0" r="32" fill="none" stroke="#EED9AF" stroke-width="1.4" opacity="0.60"/>
+      <circle cx="0" cy="0" r="21.5" fill="#29180B"/>
+      <circle cx="0" cy="0" r="16.5" fill="url(#brassInner)"/>
+      <circle cx="-3.5" cy="-3.5" r="5.5" fill="#F3E2BE" opacity="0.40"/>
+    </g>
+    <g transform="translate(852,376)">
+      <circle cx="0" cy="5" r="37" fill="#21140A" opacity="0.34"/>
+      <circle cx="0" cy="0" r="36" fill="#3B2613"/>
+      <circle cx="0" cy="0" r="32.5" fill="url(#brassOuter)"/>
+      <circle cx="0" cy="0" r="32" fill="none" stroke="#EED9AF" stroke-width="1.4" opacity="0.60"/>
+      <circle cx="0" cy="0" r="21.5" fill="#29180B"/>
+      <circle cx="0" cy="0" r="16.5" fill="url(#brassInner)"/>
+      <circle cx="-3.5" cy="-3.5" r="5.5" fill="#F3E2BE" opacity="0.40"/>
+    </g>
+    <g transform="translate(852,648)">
+      <circle cx="0" cy="5" r="37" fill="#21140A" opacity="0.34"/>
+      <circle cx="0" cy="0" r="36" fill="#3B2613"/>
+      <circle cx="0" cy="0" r="32.5" fill="url(#brassOuter)"/>
+      <circle cx="0" cy="0" r="32" fill="none" stroke="#EED9AF" stroke-width="1.4" opacity="0.60"/>
+      <circle cx="0" cy="0" r="21.5" fill="#29180B"/>
+      <circle cx="0" cy="0" r="16.5" fill="url(#brassInner)"/>
+      <circle cx="-3.5" cy="-3.5" r="5.5" fill="#F3E2BE" opacity="0.40"/>
+    </g>
+  </g>
+</svg>
